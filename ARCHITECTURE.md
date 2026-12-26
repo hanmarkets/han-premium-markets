@@ -18,7 +18,6 @@ The optional GIWA Sepolia launchpad uses separate deployment and testnet infrast
 | GET /api/round-queue | None | Returns market rounds grouped by pair, including active rounds and history. Returns 503 if the queue cannot be read. |
 | GET /api/settlement-review | market, a base58 market address | Returns the review record, 404 for an unknown market, or 503 when the record cannot be read. |
 | GET /api/settlement-replay | read=history with an account key, or read=proof with a transaction signature | Returns finalized Solana history or transaction details. Invalid lookups return 400 and upstream failures return 503. |
-| GET /api/scout-pro | wallet, a base58 wallet address | Returns eligibility data or 503 if balances or prices cannot be verified. |
 
 Address checks on these HTTP routes validate the input format. Solana RPC and the program determine the account's existence, ownership and state.
 

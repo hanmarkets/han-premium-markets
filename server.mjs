@@ -93,31 +93,6 @@ async function queueRpc(method, params) {
   return result.result;
 }
 
-const basisMint = '9Fu2BFSu97a3dRcrQuWuJnF2h91XiZXqUsy3kntS3XLu';
-async function scoutEligibility(wallet) {
-  const [prices, response] = await Promise.all([
-    json('https://api.jup.ag/price/v3?ids=' + basisMint),
-    fetch('https://api.mainnet-beta.solana.com', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({jsonrpc:'2.0', id:1, method:'getTokenAccountsByOwner',
-        params:[wallet, {mint:basisMint}, {encoding:'jsonParsed', commitment:'confirmed'}]}),
-      signal: AbortSignal.timeout(8000),
-    }),
-  ]);
-  const price = prices[basisMint]?.usdPrice;
-  if (!Number.isFinite(price) || price <= 0 || !response.ok) throw Error('Valuation unavailable');
-  const {result} = await response.json();
-  if (!Array.isArray(result?.value)) throw Error('Balance unavailable');
-  const raw = result.value.reduce((sum, row) => {
-    const info = row.account.data.parsed.info;
-    if (info.owner !== wallet || info.mint !== basisMint || info.tokenAmount.decimals !== 6) {
-      throw Error('Unexpected token account');
-    }
-    return sum + BigInt(info.tokenAmount.amount);
-  }, 0n);
-  const usd = Number(raw) / 1e6 * price;
-  return { eligible: usd >= 20, usd };
-}
 export default async function handler(req, res) {
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname === '/launchpad' || url.pathname.startsWith('/launchpad/')) return serveGiwaLaunchpad(req, res, url);
@@ -133,21 +108,6 @@ export default async function handler(req, res) {
       res.writeHead(200, headers).end(JSON.stringify(depthCache.value));
     } catch {
       res.writeHead(503, headers).end(JSON.stringify({error:'SOL order books or FX reference unavailable.'}));
-    }
-    return;
-  }
-  if (req.method === 'GET' && url.pathname === '/api/scout-pro') {
-    res.setHeader('Content-Type', 'application/json');
-    res.setHeader('Cache-Control', 'no-store');
-    const wallet = url.searchParams.get('wallet') || '';
-    if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(wallet)) {
-      res.writeHead(400).end(JSON.stringify({error:'Invalid Solana wallet address.'}));
-      return;
-    }
-    try {
-      res.end(JSON.stringify(await scoutEligibility(wallet)));
-    } catch {
-      res.writeHead(503).end(JSON.stringify({error:'Unable to verify BASIS balance or USD price. Try again shortly.'}));
     }
     return;
   }

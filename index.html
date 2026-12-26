@@ -802,10 +802,8 @@ if (pagePath === '/trade' || pagePath === '/settlement') {
 <button type="button" data-scout-rule="SOL–BTC above +0.5 pp for 5 minutes">SOL–BTC above +0.50 pp</button>
 <button type="button" data-scout-rule="SOL–ETH below −0.25 pp for 5 minutes">SOL–ETH below −0.25 pp</button>
 </div>
-<p><strong>Scout Pro</strong> · Hold at least $20 worth of BASIS for spread change alerts, extended browser replay, and CSV export.</p>
-<button id="scout-pro-check" type="button">Check wallet access</button>
-<p id="scout-pro-status" role="status"></p>
-<div id="scout-pro-tools" hidden>
+<p>Spread change alerts, extended browser replay and CSV export are available to everyone.</p>
+<div id="scout-pro-tools">
 <button id="scout-pro-preset" type="button">Watch SOL–BTC widen by 0.3 pp in 15 min</button>
 <button id="scout-pro-export" type="button">Export selected pair CSV</button>
 <details id="spread-composer">
@@ -870,19 +868,11 @@ currentNav?.setAttribute('aria-current', 'page');
 if (pagePath === '/settlement') document.querySelector('#research details').open = true;
 const id = name => document.getElementById(name);
 const history = [];
-let proUntil = 0;
-const hasScoutPro = () => Date.now() < proUntil;
-window.addEventListener('scout-pro-access', event => {
-  proUntil = event.detail;
-  id('scout-pro-tools').hidden = !hasScoutPro();
-  draw();
-});
 id('scout-pro-preset').onclick = () => {
   id('scout-rule').value = 'SOL–BTC widens by 0.3 pp in 15 minutes';
   id('scout-rule').focus();
 };
 id('scout-pro-export').onclick = () => {
-  if (!hasScoutPro()) return;
   const [base, quote] = (series === 'Spread' ? 'SOL-BTC' : series).split('-');
   const rows = replaySamples().map(row => [new Date(row.time).toISOString(), row[base], row[quote], row[series]].join(','));
   const data = new Blob([['time_utc,' + base + '_premium_pct,' + quote + '_premium_pct,spread_pp', ...rows].join('\n')], {type:'text/csv'});
@@ -908,7 +898,7 @@ const number = new Intl.NumberFormat('en-US', {maximumFractionDigits:2});
 const signed = n => (n >= 0 ? '+' : '') + n.toFixed(3);
 let series = 'Spread', side = 'Long', hover = null;
 let replayTime = null;
-const replaySamples = () => (hasScoutPro() ? history : history.slice(-240)).filter(row => Number.isFinite(row[series]));
+const replaySamples = () => history.filter(row => Number.isFinite(row[series]));
 id('replay-point').addEventListener('input', event => {
   replayTime = replaySamples()[Number(event.target.value)]?.time ?? null;
   draw();
@@ -1129,7 +1119,7 @@ if (pagePath === '/') {
   const panel = id('spread-persistence');
   if (location.hash === '#spread-persistence') panel.open = true;
   import('/spread-persistence.js').then(({ mountSpreadPersistence }) => {
-    refreshSpreadPersistence = mountSpreadPersistence(panel, () => hasScoutPro() ? history : history.slice(-240), () => series);
+    refreshSpreadPersistence = mountSpreadPersistence(panel, () => history, () => series);
   }).catch(() => { panel.querySelector('[role="status"]').textContent = 'Spread Persistence could not load.'; });
 }
 
@@ -1314,7 +1304,7 @@ function renderScout() {
   id('scout-rules').replaceChildren(...scoutRules.map(rule => {
     const item = document.createElement('li');
     item.textContent = rule.pair + ' ' + rule.direction + (rule.change ? ' by ' : ' ') + signed(rule.level) + (rule.change ? ' pp in ' : ' pp for ') + rule.minutes + ' min · ' +
-      (rule.change && !hasScoutPro() ? 'Scout Pro access required' : rule.alert || (scoutRuns.get(rule)?.start ? 'Condition met · timing' : 'Watching'));
+      (rule.alert || (scoutRuns.get(rule)?.start ? 'Condition met · timing' : 'Watching'));
     const link = document.createElement('a');
     link.href = '/trade?pair=' + scoutRoutes[rule.pair];
     link.textContent = 'View pair';
@@ -1346,8 +1336,8 @@ id('scout-form').addEventListener('submit', event => {
   const change = value.match(/^(?:alert me (?:if|when) )?([a-z]+-[a-z]+) (widens|narrows) by (\d+(?:\.\d+)?) pp in (\d+) min(?:ute)?s?[.!]?$/i);
   if (change) {
     const pair = change[1].toUpperCase(), level = Number(change[3]), minutes = Number(change[4]);
-    if (!hasScoutPro() || !Object.hasOwn(scoutRoutes, pair) || !Number.isFinite(level) || level <= 0 || minutes < 1 || minutes > 60) {
-      id('scout-status').textContent = 'Spread change alerts require Scout Pro, a supported pair, and a window of 1–60 minutes.';
+    if (!Object.hasOwn(scoutRoutes, pair) || !Number.isFinite(level) || level <= 0 || minutes < 1 || minutes > 60) {
+      id('scout-status').textContent = 'Spread change alerts require a supported pair and a window of 1–60 minutes.';
       return;
     }
     scoutRules.push({pair, direction: change[2].toLowerCase(), level, minutes, change: true});
@@ -1381,7 +1371,7 @@ function checkScout(row, stale) {
       continue;
     }
     if (rule.change) {
-      if (!hasScoutPro()) { scoutRuns.delete(rule); continue; }
+
       const target = row.time - rule.minutes * 60000;
       const baseline = history.findLast(sample => sample.time <= target && Number.isFinite(sample[base] - sample[quote]));
       if (!baseline || target - baseline.time > 45000) { scoutRuns.delete(rule); continue; }
@@ -1440,7 +1430,6 @@ function composerSpread(row, spread) {
   return row[spread.base] - weight * row[spread.first] - (1 - weight) * row[spread.second];
 }
 function renderComposer() {
-  if (!hasScoutPro()) return;
   const selected = id('composer-saved');
   const previous = selected.value;
   selected.replaceChildren(...compositions.map(spread => new Option(
@@ -1467,7 +1456,6 @@ function renderComposer() {
 }
 id('composer-form').onsubmit = event => {
   event.preventDefault();
-  if (!hasScoutPro()) return;
   const [base, first, second] = ['base', 'first', 'second'].map(field => id('composer-' + field).value);
   if (new Set([base, first, second]).size !== 3 || compositions.length >= 20) {
     id('composer-status').textContent = 'Choose three different assets. You can save up to 20 spreads.';
@@ -1485,7 +1473,6 @@ id('composer-form').onsubmit = event => {
   renderComposer();
 };
 id('composer-remove').onclick = () => {
-  if (!hasScoutPro()) return;
   const selected = id('composer-saved').value;
   compositions = compositions.filter(spread => spread.id !== selected);
   composerTimers.delete(selected);
@@ -1500,16 +1487,12 @@ id('composer-saved').onchange = id('composer-live').onclick = () => {
 };
 id('composer-replay').oninput = event => {
   const spread = compositions.find(entry => entry.id === id('composer-saved').value);
-  if (!spread || !hasScoutPro()) return;
+  if (!spread) return;
   composerTime = history.filter(row => Number.isFinite(composerSpread(row, spread)))[Number(event.target.value)]?.time ?? null;
   renderComposer();
 };
-window.addEventListener('scout-pro-access', () => {
-  if (!hasScoutPro()) composerTimers.clear();
-  renderComposer();
-});
 function checkCompositions(row, stale) {
-  if (!hasScoutPro() || stale || !Number.isFinite(row.time) || Date.now() - row.time > 45000) {
+  if (stale || !Number.isFinite(row.time) || Date.now() - row.time > 45000) {
     composerTimers.clear();
     return;
   }
@@ -1683,53 +1666,7 @@ refreshResearch();
 </html>
 
 <script type="module">
-import { phantom, connectWallet } from '/wallet.js';
-const proButton = document.getElementById('scout-pro-check');
-const proStatus = document.getElementById('scout-pro-status');
-let accessRequest = 0;
-let recheck;
-function setAccess(until) {
-  window.dispatchEvent(new CustomEvent('scout-pro-access', {detail:until}));
-}
-async function checkAccess() {
-  const request = ++accessRequest;
-  const wallet = phantom?.publicKey?.toBase58();
-  clearTimeout(recheck);
-  if (!wallet) setAccess(0);
-  if (!wallet) { proStatus.textContent = 'Connect Phantom to check access.'; return; }
-  proStatus.textContent = 'Checking BASIS balance and USD price…';
-  try {
-    const response = await fetch('/api/scout-pro?wallet=' + encodeURIComponent(wallet));
-    const result = await response.json();
-    if (request !== accessRequest || wallet !== phantom?.publicKey?.toBase58()) return;
-    if (!response.ok) throw Error(result.error);
-    const value = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:4}).format(result.usd);
-    proStatus.textContent = result.eligible ? 'Scout Pro unlocked · ' + value + ' in BASIS' : value + ' in BASIS · $20 required';
-    setAccess(result.eligible ? Date.now() + 120000 : 0);
-    recheck = setTimeout(checkAccess, 115000);
-  } catch {
-    if (request === accessRequest) {
-      setAccess(0);
-      proStatus.textContent = 'Could not verify balance and price. Check access again.';
-    }
-  }
-}
-proButton.onclick = async () => {
-  try {
-    if (!phantom?.isConnected) await connectWallet();
-    await checkAccess();
-  } catch (error) { proStatus.textContent = error.message; }
-};
-if (location.pathname === '/markets') {
-  phantom?.on('accountChanged', () => { setAccess(0); checkAccess(); });
-  phantom?.on('disconnect', () => {
-    ++accessRequest;
-    clearTimeout(recheck);
-    setAccess(0);
-    proStatus.textContent = 'Connect Phantom to check access.';
-  });
-  if (phantom?.isConnected) checkAccess();
-}
+import '/wallet.js';
 if (location.pathname === '/trade') {
   import('/round-finder.js').then(({ mountRoundFinder }) => mountRoundFinder()).catch(() => {
     document.querySelector('#round-finder [role="status"]').textContent = 'Round Finder could not load. Refresh to retry.';

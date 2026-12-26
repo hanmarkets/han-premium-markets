@@ -11,7 +11,6 @@ test('public endpoints reject malformed inputs before requesting upstream data',
 
   const base = 'http://127.0.0.1:' + server.address().port;
   for (const [path, error] of [
-    ['/api/scout-pro?wallet=invalid', 'Invalid Solana wallet address.'],
     ['/api/settlement-review?market=invalid', 'Invalid market address.'],
     ['/api/settlement-replay?read=history&key=invalid', 'Invalid settlement lookup'],
     ['/api/settlement-replay?read=constructor&key=invalid', 'Invalid settlement lookup'],
