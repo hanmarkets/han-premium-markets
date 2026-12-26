@@ -4,7 +4,7 @@ Han Markets tracks the Korean crypto premium and supports USDC-collateralized pr
 
 [Market dashboard](https://han.markets/) · [Spread trading](https://han.markets/trade) · [GIWA Launchpad](https://han.markets/launchpad)
 
-[![Tests](https://github.com/hanmarkets/han-markets-protocol/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/hanmarkets/han-markets-protocol/actions/workflows/tests.yml)
+[![Tests](https://github.com/hanmarkets/han-premium-markets/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/hanmarkets/han-premium-markets/actions/workflows/tests.yml)
 
 ## Verify on-chain and run tests
 
@@ -14,7 +14,7 @@ Run `cargo test --locked --manifest-path program/Cargo.toml` to exercise the [Ru
 
 - [Mainnet evidence](docs/MAINNET.md) links the executable Solana program and seven market accounts. Run `node scripts/verify-mainnet.mjs` to check them independently.
 - [API validation tests](tests/api-validation.cjs) cover malformed account and settlement lookups. The [analytics tests](tests/) cover payout calculations, stress cases, and fingerprint matching.
-- Run `node --test tests/*.cjs` locally or open the [public CI runs](https://github.com/hanmarkets/han-markets-protocol/actions/workflows/tests.yml) for the JavaScript results and Rust tests.
+- Run `node --test tests/*.cjs` locally or open the [public CI runs](https://github.com/hanmarkets/han-premium-markets/actions/workflows/tests.yml) for the JavaScript results and Rust tests.
 
 ## Korean premium markets
 
