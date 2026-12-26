@@ -1,0 +1,14 @@
+.vercel
+
+/launchpad/
+
+.env
+.env.*
+/program/target/
+/outputs/
+.env*
+
+/.vercel/
+.DS_Store
+node_modules/
+*-keypair.json
