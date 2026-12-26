@@ -32,7 +32,7 @@
 }
 @font-face{font-family:Display;src:url(/display.woff2);font-weight:600;font-display:swap}
 :root{--bg:#fff;--panel:#fff;--ink:#19191c;--accent:#116957;--line:#e4e4e6;--mute:#64646b}
-body,body .exchange,body .exchange :is(button,input,select,summary,label,small,details,p,td,th,nav,.mono,.value){font-family:Han,Arial,sans-serif!important;font-variant-numeric:tabular-nums}
+body,body .exchange,body .exchange :is(button,input,select,summary,label,small,details,p,td,th,nav,.mono,.value){font-variant-numeric:tabular-nums}
 body .exchange :is(label,summary,button,select,p){font-size:14px;line-height:1.55}
 body .exchange :is(small,.muted){font-size:13px;line-height:1.45}
 body .exchange h2,.chapter h2,.guide h3,.rates h2{font:650 clamp(23px,2vw,35px)/1.1 Han,sans-serif!important;letter-spacing:-.04em}
@@ -265,3 +265,35 @@ body .exchange .order button{background:var(--ink)}
 @media (max-width: 760px) {
   .folio .repo-link { right: calc(var(--edge, 16px) + 46px); top: 16px }
 }
+
+/* Shared editorial typography from the landing page's rates section. */
+:root {
+  --han-reader: Reader, Georgia, serif;
+  --han-data: Plex, monospace;
+}
+body:not(.front), body .exchange, body #root, body .exchange .panel,
+body .exchange .order, body .exchange .pair-list, body .exchange .totals span {
+  font-family: var(--han-reader);
+}
+body:not(.front) :is(h1,h2,h3,h4,summary,.brand),
+body .exchange :is(h3,h4,summary,summary strong), body #root :is(h1,h2,h3,h4) {
+  font-family: var(--han-reader) !important;
+  font-weight: 400 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -.035em;
+}
+body .exchange :is(h3,summary,summary strong) {
+  font-size: clamp(20px, 2vw, 25px) !important;
+}
+body:not(.front) p, body .exchange p.mono, body #root p, body .exchange :is(details,li,article,dd),
+body .exchange .stress-test small, body .exchange .hero-tagline {
+  font: 400 17px/1.4 var(--han-reader) !important;
+}
+body:not(.front) :is(input,select,textarea,button,code,pre,output),
+body .exchange :is(.ticker .value,td,th), body #root :is(input,select,button) {
+  font-family: var(--han-data) !important;
+}
+body .exchange .stress-test summary small {
+  font: 12px/1.5 var(--han-data) !important;
+}
+body .exchange :is(summary,li,dd,p), body #root p { overflow-wrap: anywhere }
