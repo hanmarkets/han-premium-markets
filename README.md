@@ -70,3 +70,5 @@ Build the program with `cargo build-sbf --manifest-path program/Cargo.toml`. The
 ## License and provenance
 
 The original application and Solana program code are provided under the MIT License. Han Markets builds on Seoul Basis. Third-party bundles, fonts and artwork retain their respective licenses and rights. The optional GIWA frontend build requires a separate source checkout.
+
+See [Architecture and API reference](ARCHITECTURE.md) for settlement trust assumptions, routes and CI checks.
