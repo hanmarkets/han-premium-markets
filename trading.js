@@ -1,3 +1,4 @@
+import { mountRewards } from './han-rewards.js';
 import { mountSpreadLock } from './spread-lock.js';
 import { calculatedTick, loadReview, memoProgram, mountSettlementReview, reviewPrefix, reviewSeconds } from './settlement-review.js';
 import { mountRoundQueue } from './round-queue.js';
@@ -122,6 +123,7 @@ if (refreshReview) {
   document.querySelector('[data-action="propose-review"]').hidden = false;
 }
 
+const matchingFee = mountRewards({rpc,account,token,associated,mint,ata,createAta,send});
 const vaultPanel = get('spread-vaults');
 const vaultSelection = benchmark === 'BTC' && vaultPanel
   ? mountSpreadVault(vaultPanel, get('market'), () => phantom?.publicKey?.toBase58(), () => queueState?.active?.address ?? defaultAddress)
@@ -293,6 +295,10 @@ async function run(action) {
         throw Error('This round is queued. Wait for the current round to close.');
       }
       if (code < 3 && (data[1] & code || Date.now() / 1000 >= expiry)) throw Error('This side is unavailable.');
+      if (code < 3) {
+        const feeText = await matchingFee(terms,code,payer,selection?.cap,instructions);
+        if (feeText) review = {payer,text:[review?.text, 'Match round ' + market,feeText].filter(Boolean).join('\n')};
+      }
       if (code === 4) instructions.push(createAta(payer, payer));
       instructions.push(instruction(programId, code, [...keys, account(ata(payer),true), account(vault,true),
         account(mint), account(vaultAuthority), account(token)]));

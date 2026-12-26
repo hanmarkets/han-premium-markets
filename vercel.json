@@ -9,7 +9,7 @@
           "mainnet.json",
           "home.html","activate.html","activate.js",
           "han.svg",
-          "han.js","newsreader.woff2","ibm-plex-mono.woff2","rates.js","display.woff2",
+          "han.js","han-economy.mjs","han-lock.js","han-rewards.js","newsreader.woff2","ibm-plex-mono.woff2","rates.js","display.woff2",
           "layout.js",
           "han.css",
           "river.webp",
