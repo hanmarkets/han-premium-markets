@@ -4,9 +4,17 @@ Han Markets tracks the Korean crypto premium and supports USDC-collateralized pr
 
 [Market dashboard](https://han.markets/) · [Spread trading](https://han.markets/trade) · [GIWA Launchpad](https://han.markets/launchpad)
 
+[![Tests](https://github.com/hanmarkets/han-markets-solana/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/hanmarkets/han-markets-solana/actions/workflows/tests.yml)
+
+## Verify on-chain and run tests
+
+- [Mainnet evidence](docs/MAINNET.md) links the executable Solana program and seven market accounts. Run `node scripts/verify-mainnet.mjs` to check them independently.
+- [API validation tests](tests/api-validation.cjs) cover malformed account and settlement lookups. The [analytics tests](tests/) cover payout calculations, stress cases, and fingerprint matching.
+- Run `node --test tests/*.cjs` locally or open the [public CI runs](https://github.com/hanmarkets/han-markets-solana/actions/workflows/tests.yml) for the JavaScript results and Rust build.
+
 ## Korean premium markets
 
-Seoul Basis compares Upbit's KRW price with Coinbase's USD price converted to won using USD/KRW. The premium is the percentage difference between those prices. A pair's spread is the base asset's premium minus the quote asset's premium. If SOL's premium is 3% and BTC's is 2%, the SOL–BTC spread is +1 percentage point.
+Han Markets compares Upbit's KRW price with Coinbase's USD price converted to won using USD/KRW. The premium is the percentage difference between those prices. A pair's spread is the base asset's premium minus the quote asset's premium. If SOL's premium is 3% and BTC's is 2%, the SOL–BTC spread is +1 percentage point.
 
 - **Market analysis** includes Spread Replay, Spread Drivers, Spread Fingerprints, session maps, and the Spread Composer.
 - **Spread Vaults** lets Phantom users review and fund an available side in the configured SOL–BTC round, with a USDC cap checked before signing. The existing on-chain round vault holds collateral. The panel shows the connected wallet’s locked collateral and settlement or refund eligibility.

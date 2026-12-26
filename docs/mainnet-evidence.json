@@ -1,0 +1,42 @@
+{
+  "cluster": "mainnet-beta",
+  "slot": 486300430,
+  "program": "A7iECszR9t73CSW9cYzx2SmXeAB89KRxTQ3EZub5EBpm",
+  "markets": [
+    {
+      "pair": "SOL/BTC",
+      "address": "3djXWXfd2KizHiEVmKNwQ8bhR6MVSvvBeY4N7Y5AAeX4",
+      "expiry": "2027-01-01T16:00:00.000Z"
+    },
+    {
+      "pair": "SOL/ETH",
+      "address": "FUJV9yhU3z1ZbbBKq4t9XUs6AwVi9eQrLdiUTiabsZZ3",
+      "expiry": "2027-01-01T16:00:00.000Z"
+    },
+    {
+      "pair": "SOL/XRP",
+      "address": "eS1wrgsqvMcmdyx5ghwU8rrMk6z3mB1BYyD96BnyafL",
+      "expiry": "2027-01-01T16:00:00.000Z"
+    },
+    {
+      "pair": "SOL/DOGE",
+      "address": "38FbV1W5DWNEJyfdedmDBhH72J9VtWoY3sSus4ZVS25s",
+      "expiry": "2027-01-01T16:00:00.000Z"
+    },
+    {
+      "pair": "DOGE/BTC",
+      "address": "CNwJjuDmmoa57fYxQF73SXk5rZGtvwmMXLnzfsBds4Uq",
+      "expiry": "2027-01-01T16:00:00.000Z"
+    },
+    {
+      "pair": "XRP/BTC",
+      "address": "DEkjkSkvMd3Kp9jW8XDdByssHrkiLVoH7SBThSQJq9mz",
+      "expiry": "2027-01-01T16:00:00.000Z"
+    },
+    {
+      "pair": "ETH/BTC",
+      "address": "EHNgjDRLgBoVxK5FaDWdGoEeojp231FEZpNM6SCA8tJL",
+      "expiry": "2027-01-01T16:00:00.000Z"
+    }
+  ]
+}
