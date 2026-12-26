@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Han Markets · Korean crypto premiums</title><meta name="description" content="Compare crypto prices in Korea and the US. Explore KRW premiums and trade relative spreads on Solana.">
+<link rel="icon" href="/han.svg"><link rel="stylesheet" href="/han.css"></head>
+<body class="front">
+<main>
+<section class="folio" aria-label="Interactive market figures">
+<h1><img src="/han.svg" alt="">Han Markets</h1>
+<button class="mkey" aria-label="Menu">[M]</button>
+<canvas id="figure" aria-hidden="true"></canvas>
+<div class="notes"><a id="caption" href="/markets"></a><div id="readings"></div></div>
+<label class="speed">Animation speed<input type="range" min="0" max="100" value="48"><span>Paused</span><span>Realtime</span></label>
+<nav class="pages" aria-label="Figures"></nav>
+<button class="fkey" aria-label="Find">Find [F]</button>
+</section>
+<section class="chapter" id="prices"><span class="kicker">SPOT PRICES</span><h2>Market snapshot</h2>
+<p id="feed" role="status">Checking Upbit, Coinbase and USD/KRW…</p>
+<div class="scroll"><table><thead><tr><th>Asset</th><th>Upbit · KRW</th><th>Coinbase · USD</th><th>Korea premium</th><th>Spread vs. BTC</th></tr></thead><tbody></tbody></table></div>
+<a class="cta" href="/markets">View charts and analytics</a></section>
+<section class="chapter" id="guide"><span class="kicker">FIELD GUIDE</span><h2>Reading the gap</h2>
+<div class="guide"><article><h3>Compare prices</h3>We convert Upbit’s KRW quote to dollars using a daily reference rate. The percentage difference from Coinbase is the Korean premium.</article>
+<article><h3>Choose a pair</h3>If SOL trades at a 2% premium and BTC at 1.5%, the SOL/BTC spread is +0.5 percentage points. Track how that gap moves over time.</article>
+<article><h3>Review the round</h3>Long benefits from a widening spread and short from a falling spread. Check the expiry, USDC collateral and settlement rules before signing. You can lose your collateral.</article></div>
+<a class="cta" href="/trade">Browse rounds</a>　<a href="/settlement">Settlement rules</a></section>
+</main><footer><a href="/">Han Markets</a><a href="/settlement-replay">Settlement replay</a><a href="/launchpad">GIWA launchpad · Testnet</a>　<a href="https://x.com/han_markets" target="_blank" rel="noopener noreferrer">X · @han_markets</a></footer>
+<script src="/rates.js"></script><script src="/han.js"></script></body></html>
