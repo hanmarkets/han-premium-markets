@@ -1,0 +1,58 @@
+{
+  "builds": [
+    {
+      "src": "server.mjs",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "index.html",
+          "mainnet.json",
+          "home.html","activate.html","activate.js",
+          "han.svg",
+          "han.js","newsreader.woff2","ibm-plex-mono.woff2","rates.js","display.woff2",
+          "layout.js",
+          "han.css",
+          "river.webp",
+          "pretendard.woff2",
+          "trading.js",
+          "spread-lock.js",
+          "wallet.js",
+          "solana-web3.js",
+          "exit-planner.js",
+          "exit-math.js",
+          "settlement-replay.html",
+          "settlement-replay.js",
+          "round-depth.js",
+          "round-impact.js",
+          "round-queue.js",
+          "round-finder.js",
+          "settlement-review.js",
+          "spread-vaults.js",
+          "spread-sessions.js",
+          "spread-persistence.js",
+          "premium-divergence.js",
+          "premium-move.js",
+          "executable-premium.js",
+          "settlement-window.js"
+        ]
+      }
+    },
+    {
+      "src": "launchpad/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/launchpad/?$",
+      "dest": "/launchpad/index.html"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/server.mjs"
+    }
+  ]
+}

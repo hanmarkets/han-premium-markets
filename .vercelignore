@@ -1,0 +1,4 @@
+program/
+tests/
+launchpad/api/
+.env*
