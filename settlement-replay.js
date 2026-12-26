@@ -25,6 +25,12 @@ async function read(url, options) {
 }
 const lookup = (kind, key) => read('/api/settlement-replay?' + new URLSearchParams({ read: kind, key }));
 
+/**
+ * Compare a finalized RPC transaction with a decoded spread round.
+ * @param {object} tx Parsed transaction including execution metadata and block time.
+ * @param {{address: string, expiry: number, final: number}} round Expiry in Unix seconds and payoff in hundredths of a percentage point.
+ * @returns {boolean} Whether a successful settlement matches the authority, program, time window and capped payoff.
+ */
 function verifies(tx, round) {
   if (!tx?.meta || tx.meta.err !== null || !Number.isInteger(tx.blockTime)) return false;
   if (tx.blockTime < round.expiry || tx.blockTime >= round.expiry + 86400) return false;

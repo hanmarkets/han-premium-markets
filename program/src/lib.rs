@@ -1,12 +1,12 @@
+#[cfg(not(test))]
+use solana_program::{clock::Clock, sysvar::Sysvar};
 use solana_program::program_pack::Pack;
 use solana_program::{
     account_info::{next_account_info, AccountInfo},
-    clock::Clock,
     entrypoint::ProgramResult,
     program::{invoke, invoke_signed},
     program_error::ProgramError,
     pubkey::{pubkey, Pubkey},
-    sysvar::Sysvar,
 };
 use spl_token::{instruction::transfer_checked, state::Account};
 
@@ -44,7 +44,10 @@ fn process_instruction(program: &Pubkey, accounts: &[AccountInfo], input: &[u8])
             && market.owner == program
             && matches!(market.data_len(), SIZE | LOCK_SIZE),
     )?;
+    #[cfg(not(test))]
     let now = Clock::get()?.unix_timestamp;
+    #[cfg(test)]
+    let now = tests::NOW;
     let mut state = market.try_borrow_mut_data()?;
 
     let lock = state.len() == LOCK_SIZE;
@@ -277,3 +280,6 @@ fn process_instruction(program: &Pubkey, accounts: &[AccountInfo], input: &[u8])
     state[3] |= if long { 1 } else { 2 };
     Ok(())
 }
+
+#[cfg(test)]
+mod tests;

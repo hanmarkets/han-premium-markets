@@ -21,6 +21,13 @@ function account(pubkey, isWritable = false, isSigner = false) {
   return { pubkey, isWritable, isSigner };
 }
 
+/**
+ * Build a batch with one blockhash and request wallet signatures.
+ * @param {object} wallet Connected Solana wallet with a publicKey.
+ * @param {Array<{instructions: object[], signer?: object}>} plans Ordered instruction groups.
+ * @param {{payer: object, text: string, statusElement?: HTMLElement}} [review] Preview the first group and confirm its payer before signing.
+ * @throws {Error} If preview, message validation, submission or confirmation fails.
+ */
 async function send(wallet, plans, review) {
   const { value: lifetime } = await rpc('getLatestBlockhash', [{ commitment }]);
   const transactions = plans.map(({ instructions, signer }) => {
