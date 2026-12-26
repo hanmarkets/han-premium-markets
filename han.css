@@ -249,3 +249,19 @@ body .exchange .order button{background:var(--ink)}
 #root .crosslaunch .wallet-mode button.active,#root .crosslaunch .trade-toggle button.active{background:var(--blue);color:white}
 #root .crosslaunch .trade-toggle button.active:last-child{background:var(--red)}
 #root .indigo-heading{background:linear-gradient(90deg,#fcfbf8 8%,#fcfbf8eb 54%,#edf2fa55),url(/river.webp) 50% 54%/cover}
+
+.folio .repo-link {
+  position: absolute;
+  z-index: 3;
+  right: 106px;
+  top: 20px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--ink);
+}
+.folio .repo-link:hover { opacity: .65 }
+@media (max-width: 760px) {
+  .folio .repo-link { right: calc(var(--edge, 16px) + 46px); top: 16px }
+}

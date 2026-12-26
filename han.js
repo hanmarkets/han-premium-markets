@@ -37,7 +37,7 @@ function openPanel(search){
  nav.replaceChildren();
  for(const [name,url] of routes.filter(([name])=>name.toLowerCase().includes(q.toLowerCase()))){
  const a=document.createElement('a');a.href=url;if(url.startsWith('https://')){a.target='_blank';a.rel='noopener noreferrer'}a.textContent=name;a.onclick=()=>dialog.close();
- if(search){const path=document.createElement('small');path.textContent=a.target?'x.com':url;a.append(path)}
+ if(search){const path=document.createElement('small');path.textContent=a.target?new URL(url).hostname:url;a.append(path)}
  nav.append(a)
  }
  if(!nav.children.length)nav.textContent='No matching pages';
