@@ -26,7 +26,7 @@ async function refreshHan(){
 }
 const el=s=>document.querySelector(s),stage=el('.folio'),canvas=el('#figure'),c=canvas.getContext('2d');
 const titles=['Price formation','Premium by asset','Exchange orbits','Relative spreads','Market atlas'];
-const routes=[['Markets','/markets'],['Trade','/trade'],['Positions','/markets#positions'],['Rates','/#rates'],['Research','/markets#research'],['Settlement','/settlement'],['Replay','/settlement-replay'],['Launchpad · GIWA testnet','/launchpad'],['X · @han_markets','https://x.com/han_markets'],['GitHub','https://github.com/hanmarkets/han-markets-solana']];
+const routes=[['Markets','/markets'],['Trade','/trade'],['Positions','/markets#positions'],['Rates','/#rates'],['Research','/markets#research'],['Settlement','/settlement'],['Replay','/settlement-replay'],['Launchpad · GIWA testnet','/launchpad'],['X · @han_markets','https://x.com/han_markets'],['GitHub','https://github.com/hanmarkets/han-markets-protocol']];
 const dialog=document.createElement('dialog');
 document.body.append(dialog);
 function openPanel(search){
