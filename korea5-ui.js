@@ -1,3 +1,4 @@
+import { mountRelativeSpreads } from "./relative-spreads.js";
 import { benchmark, reference, hour, weights } from "./korea5.mjs";
 const $ = (s) => document.querySelector(s),
   text = (s, v) => ($(s).textContent = v);
@@ -70,6 +71,7 @@ function basket(r) {
     "USD/KRW " + r.rate.toLocaleString("en-US") + " · FX date " + r.fxDate,
   );
 }
+const relative = mountRelativeSpreads(get, fmt, clock);
 async function refresh() {
   try {
     const data = await get("/api/market");
@@ -103,6 +105,7 @@ async function refresh() {
       : "",
   );
   if (cursor === null) basket(live);
+  relative.spot(live);
   setTimeout(refresh, 15000);
 }
 let timeAt;
@@ -239,6 +242,7 @@ async function load() {
   } catch {
     archiveStale = true;
   }
+  relative.history(rows);
   const old = expiry.value;
   expiry.replaceChildren(
     ...rows

@@ -203,6 +203,7 @@ export default async function handler(req, res) {
     '/ibm-plex-mono.woff2':['./ibm-plex-mono.woff2','font/woff2'],
     '/korea-5':['./korea5.html','text/html; charset=utf-8'],
     '/korea5.mjs':['./korea5.mjs','text/javascript'],
+    '/relative-spreads.js':['./relative-spreads.js','text/javascript'],
     '/korea5-ui.js':['./korea5-ui.js','text/javascript'],
     '/rates.js':['./rates.js','text/javascript'],
     '/display.woff2':['./display.woff2','font/woff2'],

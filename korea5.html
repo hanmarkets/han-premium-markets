@@ -88,6 +88,16 @@
         margin-bottom: 18px;
       }
       article,
+      #relative {
+        margin-bottom: 18px;
+      }
+      #relative-threshold {
+        width: 6em;
+        font: inherit;
+      }
+      #relative-reading {
+        min-height: 2em;
+      }
       details {
         background: #fffefa;
         border: 1px solid #deddd6;
@@ -155,6 +165,16 @@
         cursor: pointer;
         font-size: 19px;
       }
+      #relative {
+        margin-bottom: 18px;
+      }
+      #relative-threshold {
+        width: 6em;
+        font: inherit;
+      }
+      #relative-reading {
+        min-height: 2em;
+      }
       details {
         margin-bottom: 65px;
       }
@@ -197,6 +217,7 @@
       >
       <nav>
         <a href="/markets">Markets</a><a href="/trade">Trade</a
+        ><a href="#relative">Relative Spreads</a
         ><a href="#method">Methodology</a>
       </nav>
     </header>
@@ -277,6 +298,54 @@
           ><small>No active index contract or order submission.</small>
         </article>
       </div>
+      <article id="relative">
+        <div class="row">
+          <h2>Relative Spreads</h2>
+          <label
+            >Asset
+            <select id="relative-asset"></select
+          ></label>
+        </div>
+        <p>
+          Compare one asset’s Kimchi Premium with the weighted average of the
+          other four. The remaining weights are scaled to total 100%.
+        </p>
+        <div class="row">
+          <strong id="relative-live" role="status"
+            >Waiting for live quotes</strong
+          ><span>24-hour history · KST</span>
+        </div>
+        <canvas
+          id="relative-chart"
+          tabindex="0"
+          aria-label="Relative premium history. Use arrow keys to inspect hourly readings."
+        ></canvas>
+        <small>Asset premium · red / Peer premium · blue / Spread · grey</small>
+        <output id="relative-reading"></output>
+        <label
+          >Alert at an absolute gap of
+          <input
+            id="relative-threshold"
+            required
+            type="number"
+            min="0.01"
+            max="100"
+            step="0.01"
+            value="0.25"
+          />
+          pp</label
+        >
+        <label
+          ><input id="relative-alert" type="checkbox" /> Watch while this page
+          is open</label
+        >
+        <p id="relative-notice" role="status"></p>
+        <h3>Related trading rounds</h3>
+        <small
+          >These pairs track one peer at a time. Listed by peer weight.</small
+        >
+        <ul id="relative-rounds"></ul>
+      </article>
       <details id="method">
         <summary>How HAN Korea 5 is calculated</summary>
         <p>

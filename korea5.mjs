@@ -74,3 +74,25 @@ export function reference(rows, close) {
     return null;
   return samples.reduce((n, r) => n + r.value, 0) / 3;
 }
+
+export function relativeSpread(row, asset) {
+  if (!Object.hasOwn(weights, asset)) return null;
+  const premiums = new Map(
+    row?.parts?.map((part) => [part.symbol, part.premium]),
+  );
+  if (
+    !Object.keys(weights).every((symbol) =>
+      Number.isFinite(premiums.get(symbol)),
+    )
+  )
+    return null;
+  const peer =
+    Object.entries(weights).reduce(
+      (sum, [symbol, weight]) =>
+        symbol === asset ? sum : sum + premiums.get(symbol) * weight,
+      0,
+    ) /
+    (100 - weights[asset]);
+  const premium = premiums.get(asset);
+  return { premium, peer, spread: premium - peer };
+}
