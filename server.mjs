@@ -1,3 +1,18 @@
+import {weights,hourly,hour} from './korea5.mjs';
+let archive, loadingArchive;
+async function loadArchive(now) {
+  const since=new Date(now-16*24*hour).toISOString().slice(0,10);
+  const [fx,...pairs]=await Promise.all([
+    json('https://api.frankfurter.dev/v1/'+since+'..?base=USD&symbols=KRW'),
+    ...Object.keys(weights).map(async symbol=>[symbol,...await Promise.all([
+      json('https://api.upbit.com/v1/candles/minutes/60?market=KRW-'+symbol+'&count=170'),
+      json('https://api.exchange.coinbase.com/products/'+symbol+'-USD/candles?granularity=3600')
+    ])])
+  ]);
+  const rows=hourly(pairs,fx.rates,now);
+  if(!rows.length)throw Error('No matching closes');
+  return {rows,asOf:now};
+}
 import http from 'node:http';
 import { readSettlementReview } from './settlement-review-server.mjs';
 import { readRoundQueue } from './round-queue.mjs';
@@ -186,6 +201,9 @@ export default async function handler(req, res) {
     "/activate": ["./activate.html","text/html; charset=utf-8"], "/activate.js": ["./activate.js","text/javascript"],
     '/newsreader.woff2':['./newsreader.woff2','font/woff2'],
     '/ibm-plex-mono.woff2':['./ibm-plex-mono.woff2','font/woff2'],
+    '/korea-5':['./korea5.html','text/html; charset=utf-8'],
+    '/korea5.mjs':['./korea5.mjs','text/javascript'],
+    '/korea5-ui.js':['./korea5-ui.js','text/javascript'],
     '/rates.js':['./rates.js','text/javascript'],
     '/display.woff2':['./display.woff2','font/woff2'],
     "/layout.js": ["./layout.js","text/javascript"],
@@ -236,6 +254,22 @@ export default async function handler(req, res) {
   }
   if (req.method !== 'GET') { res.writeHead(405).end(); return; }
   if (['/markets', '/trade', '/settlement'].includes(new URL(req.url, 'http://localhost').pathname)) { res.writeHead(200, {'Content-Type':'text/html; charset=utf-8'}).end(page); return; }
+  if(req.url==='/api/korea-5'){
+    res.setHeader('Content-Type','application/json');
+    const now=Date.now();
+    if(!archive || now-archive.asOf>300000 || archive.rows.at(-1).time<Math.floor(now/hour)*hour){
+      try{
+        loadingArchive ??= loadArchive(now).finally(()=>{loadingArchive=undefined});
+        archive=await loadingArchive;
+      }catch{
+        res.setHeader('Cache-Control','no-store');
+        if(archive)return res.end(JSON.stringify({...archive,stale:true}));
+        return res.writeHead(503).end(JSON.stringify({error:'Hourly prices unavailable'}));
+      }
+    }
+    res.setHeader('Cache-Control','public, max-age=30, s-maxage=120');
+    return res.end(JSON.stringify(archive));
+  }
   if (req.url === '/api/research') {
     res.setHeader('Content-Type', 'application/json');
     res.setHeader('Cache-Control', 'no-store');
