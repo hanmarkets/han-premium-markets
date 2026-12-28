@@ -1,3 +1,10 @@
+import {venue,pressure} from './flow.mjs';
+let sample,inflight;
+async function loadFlow(){
+ const [books,kr,us]=await Promise.all([executableBooks(),json('https://api.upbit.com/v1/trades/ticks?market=KRW-SOL&count=100'),json('https://api.exchange.coinbase.com/products/SOL-USD/trades?limit=100')])
+ const time=Date.now(), a=venue(books.upbit,kr,true,time), b=venue(books.coinbase,us,false,time)
+ return {time,a,b,premium:100*(a.mid/b.mid/books.rate-1),fx:books.fxDate,signal:pressure(a.count>=5?a.flow:null,b.count>=5?b.flow:null)}
+}
 import {weights,hourly,hour} from './korea5.mjs';
 let archive, loadingArchive;
 async function loadArchive(now) {
@@ -201,6 +208,8 @@ export default async function handler(req, res) {
     "/activate": ["./activate.html","text/html; charset=utf-8"], "/activate.js": ["./activate.js","text/javascript"],
     '/newsreader.woff2':['./newsreader.woff2','font/woff2'],
     '/ibm-plex-mono.woff2':['./ibm-plex-mono.woff2','font/woff2'],
+    '/order-flow':['./flow.html','text/html; charset=utf-8'],
+    '/flow.js':['./flow.js','text/javascript'],
     '/korea-5':['./korea5.html','text/html; charset=utf-8'],
     '/korea5.mjs':['./korea5.mjs','text/javascript'],
     '/relative-spreads.js':['./relative-spreads.js','text/javascript'],
@@ -255,6 +264,17 @@ export default async function handler(req, res) {
   }
   if (req.method !== 'GET') { res.writeHead(405).end(); return; }
   if (['/markets', '/trade', '/settlement'].includes(new URL(req.url, 'http://localhost').pathname)) { res.writeHead(200, {'Content-Type':'text/html; charset=utf-8'}).end(page); return; }
+  if(req.url==='/api/order-flow'){
+    res.setHeader('Content-Type','application/json');
+    res.setHeader('Cache-Control','no-store');
+    try{
+      if(!sample||Date.now()-sample.time>=9000){
+        inflight ??= loadFlow().then(value=>sample=value).finally(()=>{inflight=undefined});
+        await inflight;
+      }
+      return res.end(JSON.stringify(sample));
+    }catch{return res.writeHead(503).end(JSON.stringify({error:'Flow unavailable'}))}
+  }
   if(req.url==='/api/korea-5'){
     res.setHeader('Content-Type','application/json');
     const now=Date.now();

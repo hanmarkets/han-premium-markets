@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kimchi Premium Order Flow · Han Markets</title>
+    <link rel="icon" href="/han.svg" />
+    <link rel="stylesheet" href="/han.css" />
+    <style>
+      body {
+        width: min(1100px, 92%);
+        margin: auto;
+        padding-bottom: 5rem;
+      }
+      header,
+      nav,
+      .line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      header {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      header img {
+        vertical-align: middle;
+        margin-right: 10px;
+      }
+      h1,
+      h2,
+      .big,
+      .brand {
+        font:
+          400 34px Reader,
+          Georgia,
+          serif;
+        letter-spacing: -0.04em;
+        margin: 0;
+      }
+      .brand {
+        font-size: 26px;
+      }
+      h1 {
+        font-size: clamp(40px, 6vw, 78px);
+        line-height: 1;
+        margin: 12px 0 20px;
+      }
+      small,
+      summary {
+        color: var(--mute);
+      }
+      main {
+        margin-top: 44px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+        gap: 30px;
+        margin: 26px 0;
+      }
+      article,
+      section {
+        border-top: 1px solid var(--ink);
+        padding: 20px 0;
+      }
+      .bar {
+        height: 9px;
+        background: #be3849;
+        margin: 8px 0;
+      }
+      .bar div {
+        background: #0047a0;
+        height: 100%;
+      }
+      p {
+        margin: 20px 0 0;
+      }
+      #signal {
+        color: var(--accent);
+      }
+      .heat {
+        display: flex;
+        height: 24px;
+        gap: 1px;
+        margin: 4px 0;
+        background: #eeeae1;
+      }
+      .heat i {
+        flex: 1;
+      }
+      button {
+        color: var(--accent);
+        background: transparent;
+        border: 1px solid;
+        padding: 9px 14px;
+        cursor: pointer;
+      }
+      summary {
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"
+        ><img src="/han.svg" width="34" alt="" />Han Markets</a
+      >
+      <nav>
+        <a href="/markets">Markets</a><a href="/korea-5">HAN Korea 5</a
+        ><a href="/trade">Trade</a>
+      </nav>
+    </header>
+    <main>
+      <small>한국　 /　 SOL　 ·　 KRW / USD</small>
+      <h1>Kimchi premium order flow</h1>
+      <div class="line">
+        <div class="big" id="signal">Reading the markets…</div>
+        <button id="alerts" aria-pressed="false">
+          Enable divergence alerts
+        </button>
+      </div>
+      <small id="status" role="status"></small>
+      <div id="notice" role="alert"></div>
+      <div class="grid" id="venues"></div>
+      <section>
+        <h2>Order flow history</h2>
+        <small
+          >Last 10 minutes on this browser · Blue indicates net buying, red
+          indicates net selling. Hover for details.</small
+        >
+        <div id="history"></div>
+      </section>
+      <details>
+        <summary>How to read the numbers</summary>
+        <p>
+          The premium compares SOL midpoints using the daily USD/KRW reference.
+          Each book shows the nearest 15 price levels per side. A wall is at
+          least three times the median size on its side. We show the two largest
+          per side. Orders can be cancelled.
+        </p>
+        <p>
+          Trade volume uses the latest 100 fills per exchange within 60 seconds.
+          Net flow is buys minus sells divided by total volume. Expansion
+          pressure requires Upbit net buying of at least 20% and Coinbase net
+          selling of at least 20%. Compression reverses those conditions. Both
+          require five fills per venue. These describe pressure, not price
+          predictions. Alerts appear on this page when pressure changes. Gray
+          cells indicate missing samples or balanced flow.
+        </p>
+      </details>
+    </main>
+    <script type="module" src="/flow.js"></script>
+  </body>
+</html>

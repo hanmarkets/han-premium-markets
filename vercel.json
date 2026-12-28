@@ -7,7 +7,7 @@
         "includeFiles": [
           "index.html",
           "mainnet.json",
-          "korea5.html","korea5.mjs","korea5-ui.js","relative-spreads.js","home.html","activate.html","activate.js",
+          "flow.html","flow.js","flow.mjs","korea5.html","korea5.mjs","korea5-ui.js","relative-spreads.js","home.html","activate.html","activate.js",
           "han.svg",
           "han.js","han-economy.mjs","han-lock.js","han-rewards.js","newsreader.woff2","ibm-plex-mono.woff2","rates.js","display.woff2",
           "layout.js",
