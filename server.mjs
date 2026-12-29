@@ -20,7 +20,7 @@ async function loadArchive(now) {
   ]);
   const rows=hourly(pairs,fx.rates,now);
   if(!rows.length)throw Error('No matching closes');
-  return {rows,asOf:now};
+  return {rows,asOf:now,forecastRows:hourly(pairs,fx.rates,now,1)};
 }
 import http from 'node:http';
 import { readSettlementReview } from './settlement-review-server.mjs';
@@ -213,6 +213,9 @@ export default async function handler(req, res) {
     '/liquidations':['./radar.html','text/html; charset=utf-8'],
     '/radar.js':['./radar.js','text/javascript'],
     '/order-flow':['./flow.html','text/html; charset=utf-8'],
+    '/prediction':['./prediction.html','text/html; charset=utf-8'],
+    '/prediction.js':['./prediction.js','text/javascript'],
+    '/predict.mjs':['./predict.mjs','text/javascript'],
     '/flow.js':['./flow.js','text/javascript'],
     '/korea-5':['./korea5.html','text/html; charset=utf-8'],
     '/korea5.mjs':['./korea5.mjs','text/javascript'],

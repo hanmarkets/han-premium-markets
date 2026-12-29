@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kimchi Premium Prediction Engine · Han Markets</title>
+    <link rel="icon" href="/han.svg" />
+    <link rel="stylesheet" href="/han.css" />
+    <style>
+      body {
+        width: min(1100px, 92%);
+        margin: auto;
+        padding-bottom: 5rem;
+      }
+      header,
+      nav,
+      .line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      header {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      header img {
+        vertical-align: middle;
+        margin-right: 10px;
+      }
+      h1,
+      h2,
+      .big,
+      .brand {
+        font:
+          400 34px Reader,
+          Georgia,
+          serif;
+        letter-spacing: -0.04em;
+        margin: 0;
+      }
+      .brand {
+        font-size: 26px;
+      }
+      h1 {
+        font-size: clamp(40px, 6vw, 78px);
+        line-height: 1;
+        margin: 12px 0 20px;
+      }
+      small,
+      summary {
+        color: var(--mute);
+      }
+      main {
+        margin-top: 44px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+        gap: 30px;
+        margin: 26px 0;
+      }
+      article,
+      section {
+        border-top: 1px solid var(--ink);
+        padding: 20px 0;
+      }
+      .bar {
+        height: 9px;
+        background: #be3849;
+        margin: 8px 0;
+      }
+      .bar div {
+        background: #0047a0;
+        height: 100%;
+      }
+      p {
+        margin: 20px 0 0;
+      }
+      #signal {
+        color: var(--accent);
+      }
+      .heat {
+        display: flex;
+        height: 24px;
+        gap: 1px;
+        margin: 4px 0;
+        background: #eeeae1;
+      }
+      .heat i {
+        flex: 1;
+      }
+      button {
+        color: var(--accent);
+        background: transparent;
+        border: 1px solid;
+        padding: 9px 14px;
+        cursor: pointer;
+      }
+      summary {
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"
+        ><img src="/han.svg" width="34" alt="" />Han Markets</a
+      >
+      <nav><a href="/order-flow">Order flow</a><a href="/liquidations">Liquidation radar</a>
+        <a href="/markets">Markets</a><a href="/korea-5">HAN Korea 5</a
+        ><a href="/trade">Trade</a>
+      </nav>
+    </header>
+<main>
+<small>한국　 /　 PREMIUM RESEARCH　 ·　 1 HOUR</small>
+<h1>Kimchi premium forecast</h1>
+<div class="line"><label>Market　<select id="asset" style="font:inherit;padding:8px"><option>SOL</option><option>BTC</option><option>ETH</option><option>XRP</option><option>DOGE</option></select></label><button id="refresh">Refresh</button></div>
+<p id="status" role="status">Matching hourly closes…</p>
+<div id="output"></div>
+<details><summary>Method and limitations</summary>
+<p>Expansion means a higher signed premium at the next UTC hourly close, including a narrowing discount. Compression means a lower premium. Unchanged outcomes are excluded. Premium uses Upbit KRW and Coinbase USD closes with the last available USD/KRW reference dated before the candle’s UTC day.</p>
+<p>From the last seven days we match 30 nearest hours by premium level, one-hour change, six-hour drift, volatility and FX change. Distances use standard deviations calculated on past examples. An estimate needs 48 resolved examples. Gaps break the six-hour window.</p>
+<p>Historical accuracy scores each directional call using only earlier resolved examples. Tied calls are skipped. The 95% Wilson intervals describe sampled proportions. Overlapping windows and correlated prices may make these ranges too narrow. These are research estimates.</p>
+<p>SOL only · The experimental adjustment adds the Upbit minus Coinbase depth imbalance divided by 40 in percentage points, capped at ±5 points. It uses 15 levels per side and expires after 30 seconds. No historical depth archive is available to validate this rule.</p></details>
+</main><script type="module" src="/prediction.js"></script></body></html>

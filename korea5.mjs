@@ -36,7 +36,7 @@ export function benchmark({ prices, rate, time, fxDate, stale }) {
 }
 
 // Use closed UTC buckets only. Missing markets leave holes, never reweight the basket.
-export function hourly(pairs, rates, now) {
+export function hourly(pairs, rates, now, lagDays = 0) {
   const last = Math.floor(now / hour) * hour;
   const dates = Object.keys(rates)
     .filter((d) => positive(rates[d]?.KRW))
@@ -51,7 +51,7 @@ export function hourly(pairs, rates, now) {
   const result = [];
   for (let time = last - 167 * hour; time <= last; time += hour) {
     const start = time - hour;
-    const day = new Date(start).toISOString().slice(0, 10);
+    const day = new Date(start - lagDays * 24 * hour).toISOString().slice(0, 10);
     const fxDate = dates.findLast((d) => d <= day);
     if (!fxDate || start - Date.parse(fxDate) > 8 * 24 * hour) continue;
     const prices = Object.fromEntries(
