@@ -26,7 +26,7 @@ async function refreshHan(){
 }
 const el=s=>document.querySelector(s),stage=el('.folio'),canvas=el('#figure'),c=canvas.getContext('2d');
 const titles=['Price formation','Premium by asset','Exchange orbits','Relative spreads','Market atlas'];
-const routes=[['Order flow','/order-flow'],['HAN Korea 5','/korea-5'],['$HAN Economic Flywheel','/trade#han-rewards'],['Markets','/markets'],['Trade','/trade'],['Positions','/markets#positions'],['Rates','/#rates'],['Research','/markets#research'],['Settlement','/settlement'],['Replay','/settlement-replay'],['Launchpad · GIWA testnet','/launchpad'],['X · @han_markets','https://x.com/han_markets'],['GitHub','https://github.com/hanmarkets/han-premium-markets']];
+const routes=[['Liquidation radar','/liquidations'],['Order flow','/order-flow'],['HAN Korea 5','/korea-5'],['$HAN Economic Flywheel','/trade#han-rewards'],['Markets','/markets'],['Trade','/trade'],['Positions','/markets#positions'],['Rates','/#rates'],['Research','/markets#research'],['Settlement','/settlement'],['Replay','/settlement-replay'],['Launchpad · GIWA testnet','/launchpad'],['X · @han_markets','https://x.com/han_markets'],['GitHub','https://github.com/hanmarkets/han-premium-markets']];
 const dialog=document.createElement('dialog');
 document.body.append(dialog);
 function openPanel(search){

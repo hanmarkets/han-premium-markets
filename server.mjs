@@ -1,3 +1,5 @@
+import {radar} from './radar.mjs'
+let radarCache, radarPending
 import {venue,pressure} from './flow.mjs';
 let sample,inflight;
 async function loadFlow(){
@@ -208,6 +210,8 @@ export default async function handler(req, res) {
     "/activate": ["./activate.html","text/html; charset=utf-8"], "/activate.js": ["./activate.js","text/javascript"],
     '/newsreader.woff2':['./newsreader.woff2','font/woff2'],
     '/ibm-plex-mono.woff2':['./ibm-plex-mono.woff2','font/woff2'],
+    '/liquidations':['./radar.html','text/html; charset=utf-8'],
+    '/radar.js':['./radar.js','text/javascript'],
     '/order-flow':['./flow.html','text/html; charset=utf-8'],
     '/flow.js':['./flow.js','text/javascript'],
     '/korea-5':['./korea5.html','text/html; charset=utf-8'],
@@ -264,6 +268,17 @@ export default async function handler(req, res) {
   }
   if (req.method !== 'GET') { res.writeHead(405).end(); return; }
   if (['/markets', '/trade', '/settlement'].includes(new URL(req.url, 'http://localhost').pathname)) { res.writeHead(200, {'Content-Type':'text/html; charset=utf-8'}).end(page); return; }
+  if(url.pathname==='/api/liquidations'){
+    res.setHeader('Content-Type','application/json')
+    res.setHeader('Cache-Control','no-store')
+    try{
+      if(!radarCache||Date.now()-radarCache.now>=14000){
+        radarPending ??= radar(json,executableBooks).then(value=>radarCache=value).finally(()=>{radarPending=undefined})
+        await radarPending
+      }
+      return res.end(JSON.stringify(radarCache))
+    }catch{return res.writeHead(503).end(JSON.stringify({error:'Radar unavailable'}))}
+  }
   if(req.url==='/api/order-flow'){
     res.setHeader('Content-Type','application/json');
     res.setHeader('Cache-Control','no-store');
