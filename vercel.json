@@ -7,7 +7,7 @@
         "includeFiles": [
           "index.html",
           "mainnet.json",
-          "radar.html","radar.js","radar.mjs","prediction.html","prediction.js","predict.mjs","flow.html","flow.js","flow.mjs","korea5.html","korea5.mjs","korea5-ui.js","relative-spreads.js","home.html","activate.html","activate.js",
+          "fair.html","fair.js","fair.mjs","radar.html","radar.js","radar.mjs","prediction.html","prediction.js","predict.mjs","flow.html","flow.js","flow.mjs","korea5.html","korea5.mjs","korea5-ui.js","relative-spreads.js","home.html","activate.html","activate.js",
           "han.svg",
           "han.js","han-economy.mjs","han-lock.js","han-rewards.js","newsreader.woff2","ibm-plex-mono.woff2","rates.js","display.woff2",
           "layout.js",
